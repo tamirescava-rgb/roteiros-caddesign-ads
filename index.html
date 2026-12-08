@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>V4 • CadDesign — Roteiros de Gravação (Meta Ads)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #E50914;
+      --primary-dark: #99060D;
+      --primary-light: #FFF1F2;
+      --primary-border: #FECDD3;
+      --dark-bg: #0B0A0A;
+      --bg: #F4F4F5;
+      --surface: #FFFFFF;
+      --text-main: #0B0A0A;
+      --text-secondary: #3F3F46;
+      --text-muted: #71717A;
+      --border: #E4E4E7;
+      --success: #059669;
+      --success-bg: #ECFDF5;
+      --success-border: #A7F3D0;
+      --drive-bg: #FAFAFA;
+      --drive-border: #D4D4D8;
+      --script-font-size: 16px;
+    }
+
+    body.teleprompter-on {
+      --script-font-size: 21px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 36px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #0B0A0A 0%, #260608 55%, #8F060D 100%);
+      color: #FFFFFF;
+      padding: 20px 16px 18px;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      box-shadow: 0 4px 16px rgba(11, 10, 10, 0.28);
+      border-bottom: 3px solid var(--primary);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .v4-pill {
+      background: #FFFFFF;
+      color: #0B0A0A;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      background: rgba(229, 9, 20, 0.25);
+      border: 1px solid rgba(229, 9, 20, 0.6);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .teleprompter-btn {
+      background: #FFFFFF;
+      color: #0B0A0A;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      transition: transform 0.15s ease;
+    }
+
+    .teleprompter-btn:active {
+      transform: scale(0.96);
+    }
+
+    body.teleprompter-on .teleprompter-btn {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .header h1 {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .progress-box {
+      margin-top: 14px;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #34D399;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .sync-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .sync-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FBBF24;
+      display: inline-block;
+    }
+
+    .sync-dot.online { background: #34D399; }
+    .sync-dot.offline { background: #FCA5A5; }
+
+    .refresh-btn {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .nav-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(244, 244, 245, 0.96);
+      backdrop-filter: blur(8px);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .nav-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .pill.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(229, 9, 20, 0.28);
+    }
+
+    .pill.done-pill:not(.active) {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 16px 0;
+    }
+
+    .strategy-card {
+      background: var(--surface);
+      border: 1px solid var(--primary-border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(229, 9, 20, 0.06);
+    }
+
+    .strategy-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .strategy-card h2 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .strategy-card p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .strategy-points {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .strategy-point {
+      font-size: 13px;
+      color: var(--text-main);
+      line-height: 1.45;
+      background: #FAFAFA;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border-left: 3px solid var(--primary);
+    }
+
+    .checklist-intro {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .checklist-intro h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .checklist-intro p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .checklist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      transition: all 0.2s ease;
+      flex-wrap: wrap;
+    }
+
+    .check-item.is-done {
+      background: #FAFAFA;
+      border-color: var(--success-border);
+    }
+
+    .checkbox-touch {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 2px solid #D4D4D8;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: transparent;
+      font-size: 16px;
+      font-weight: 800;
+      transition: all 0.15s ease;
+    }
+
+    .check-item.is-done .checkbox-touch {
+      background: var(--success);
+      border-color: var(--success);
+      color: #FFFFFF;
+    }
+
+    .check-info {
+      flex: 1;
+      min-width: 160px;
+      cursor: pointer;
+    }
+
+    .check-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+      flex-wrap: wrap;
+    }
+
+    .post-tag {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .duration-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .check-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .check-item.is-done .check-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .check-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .open-script-btn {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .drive-link-btn {
+      background: var(--drive-bg);
+      color: var(--text-main);
+      border: 1px solid var(--drive-border);
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .drive-link-btn:active {
+      background: #E4E4E7;
+    }
+
+    .script-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-header {
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .badge-red {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .badge-gray {
+      background: #F4F4F5;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .card-action-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .record-toggle-btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .record-toggle-btn .check-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1.5px solid #D4D4D8;
+      font-size: 11px;
+      font-weight: 800;
+      color: transparent;
+    }
+
+    .record-toggle-btn.recorded {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .record-toggle-btn.recorded .check-icon {
+      background: var(--success);
+      border-color: var(--success);
+      color: #FFFFFF;
+    }
+
+    .upload-drive-card-btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1.5px solid var(--primary-border);
+      background: var(--primary-light);
+      color: var(--primary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .direction-box {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+
+    .direction-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .direction-text {
+      font-size: 13.5px;
+      color: #27272A;
+      line-height: 1.45;
+    }
+
+    .takes-section-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .take-block {
+      background: #FAFAFA;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .take-block.cta-block {
+      background: var(--primary-light);
+      border-color: var(--primary-border);
+    }
+
+    .take-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .take-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .take-speech {
+      font-size: var(--script-font-size);
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .caption-details {
+      margin-top: 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #FAFAFA;
+      overflow: hidden;
+    }
+
+    .caption-details summary {
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .caption-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .caption-body {
+      padding: 12px 14px 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .caption-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      white-space: pre-line;
+      margin-bottom: 10px;
+    }
+
+    .copy-caption-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--primary-border);
+      background: #FFFFFF;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .card-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-step-btn {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .nav-step-btn.primary-step {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .nav-step-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-top">
+      <div class="brand-group">
+        <span class="v4-pill">V4</span>
+        <span class="brand-badge">CadDesign • Tráfego Pago</span>
+      </div>
+      <button class="teleprompter-btn" id="teleprompterBtn" onclick="toggleTeleprompter()">
+        <span>Aa</span> Teleprompter
+      </button>
+    </div>
+    <h1>Roteiros de Anúncios (Meta Ads)</h1>
+    <p>Novos criativos baseados nos anúncios campeões de conversão</p>
+
+    <div class="progress-box">
+      <div class="progress-label">
+        <span>Progresso de Gravação</span>
+        <span id="progressText">0 de 2 gravados (0%)</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="sync-bar">
+        <div class="sync-status">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncText">Conectando ao banco...</span>
+        </div>
+        <button class="refresh-btn" onclick="fetchFromCloud()">↻ Atualizar</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-wrapper">
+    <div class="nav-pills" id="navPills"></div>
+  </nav>
+
+  <main class="container" id="mainContainer"></main>
+
+  <script>
+    const GOOGLE_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1kA9VYhZkVz4vlTBlSjuLtCt9zE9ckQwI";
+
+    const SUPABASE_URL = "https://hbxrwrziibcmxsxehbcd.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_NYAvMAVwqpiMwRNYvlQ8Ww_MI6OnGuP";
+    const API_ENDPOINT = `${SUPABASE_URL}/rest/v1/caddesign_ads_status`;
+    const LOCAL_STORAGE_KEY = "caddesign_ads_v4_status_v1";
+
+    const scriptsData = [
+      {
+        id: "Roteiro 01",
+        tema: "Protocolo sobre Implante e Reabilitações Totais",
+        formato: "Meta Ads • ~28s",
+        orientacao: "Comece já mostrando a fresadora trabalhando ou a peça de protocolo pronta em mãos nos 3 primeiros segundos (sem caminhada inicial). Alterne cortes rápidos entre a estrutura da Best Mill, blocos/peças de zircônia, PMMA e barra de titânio, e o apresentador passando firmeza no laboratório.",
+        takes: [
+          { label: "Take 1 • Gancho Direto (00:00 – 00:05)", text: "“Protocolo sobre implante não aceita margem de erro no planejamento nem na usinagem.”" },
+          { label: "Take 2 • Estrutura & Diferencial (00:06 – 00:15)", text: "“Na CadDesign, contamos com uma das cinco fresadoras desse porte no Brasil, operando 24 horas para garantir assertividade no projeto, no processo e na instalação.”" },
+          { label: "Take 3 • Materiais & Alcance (00:16 – 00:23)", text: "“Usinamos zircônia, PMMA e barras de titânio com padrão rigoroso, atendendo casos digitais e analógicos de qualquer lugar do país.”" },
+          { label: "Take 4 • Chamada para WhatsApp (00:24 – 00:28)", text: "“Quer elevar o nível de previsibilidade do seu consultório? Clique no botão abaixo e fale com nossa equipe no WhatsApp.”", isCta: true }
+        ],
+        legenda: "Protocolo sobre implante exige precisão milimétrica do projeto à instalação.\n\nNa CadDesign, usinamos zircônia, PMMA e barras de titânio em fresadoras de 5 eixos operando 24h — atendendo clínicas digitais e analógicas de todo o Brasil.\n\nToque em Enviar Mensagem e fale com nossa equipe técnica no WhatsApp."
+      },
+      {
+        id: "Roteiro 02",
+        tema: "Scanner Intraoral & Fluxo Digital Nacional",
+        formato: "Meta Ads • ~28s",
+        orientacao: "Abra com a ponta do scanner intraoral capturando a arcada e transição imediata para o modelo 3D na tela. Intercale com closes de prótese estética perfeitamente adaptada no modelo impresso, fresadora de 5 eixos e acabamento artesanal na bancada.",
+        takes: [
+          { label: "Take 1 • Gancho Direto (00:00 – 00:05)", text: "“Tem scanner intraoral no consultório? Então você já tem nas mãos a liberdade de não depender apenas dos laboratórios da sua região.”" },
+          { label: "Take 2 • Desejo pela Estrutura (00:06 – 00:15)", text: "“Quando você envia seu arquivo digital para uma estrutura com fresadoras de cinco eixos e acabamento artesanal, o padrão da sua entrega muda completamente.”" },
+          { label: "Take 3 • Alcance & Velocidade (00:16 – 00:23)", text: "“Na CadDesign, atendemos clínicas de todo o Brasil com fluxo 100% digital, precisão milimétrica e a mesma agilidade de entrega.”" },
+          { label: "Take 4 • Chamada para WhatsApp (00:24 – 00:28)", text: "“Quer testar nosso padrão no seu próximo caso? Toque no botão abaixo e fale com nossa equipe no WhatsApp.”", isCta: true }
+        ],
+        legenda: "Você não precisa limitar o padrão estético e técnico do seu consultório aos laboratórios da sua região.\n\nEnvie seu escaneamento digital para a CadDesign e receba próteses usinadas em 5 eixos com acabamento artesanal e entrega pontual em qualquer lugar do Brasil.\n\nClique abaixo e fale com nossa equipe no WhatsApp."
+      }
+    ];
+
+    let activeTab = "ALL";
+    let recordedMap = loadLocalStatus();
+
+    function loadLocalStatus() {
+      try {
+        return JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY)) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveLocalStatus() {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(recordedMap));
+      } catch (e) {}
+    }
+
+    function setSyncUI(state, text) {
+      const dot = document.getElementById("syncDot");
+      const label = document.getElementById("syncText");
+      if (dot) dot.className = "sync-dot " + state;
+      if (label) label.textContent = text;
+    }
+
+    async function fetchFromCloud() {
+      setSyncUI("", "Sincronizando com o Supabase...");
+      try {
+        const res = await fetch(`${API_ENDPOINT}?select=post_id,gravado`, {
+          method: "GET",
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Authorization": `Bearer ${SUPABASE_KEY}`
+          }
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const rows = await res.json();
+        if (Array.isArray(rows)) {
+          rows.forEach(row => {
+            recordedMap[row.post_id] = row.gravado;
+          });
+          saveLocalStatus();
+          renderAll();
+          setSyncUI("online", "Sincronizado com Supabase ✓");
+        }
+      } catch (err) {
+        console.warn("Aviso na leitura do Supabase:", err);
+        setSyncUI("offline", "Modo local (verifique a conexão)");
+      }
+    }
+
+    async function toggleRecorded(postId) {
+      const newValue = !recordedMap[postId];
+      recordedMap[postId] = newValue;
+      saveLocalStatus();
+      renderAll();
+
+      setSyncUI("", "Salvando no Supabase...");
+      try {
+        const res = await fetch(`${API_ENDPOINT}?on_conflict=post_id`, {
+          method: "POST",
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Authorization": `Bearer ${SUPABASE_KEY}`,
+            "Content-Type": "application/json",
+            "Prefer": "resolution=merge-duplicates"
+          },
+          body: JSON.stringify({
+            post_id: postId,
+            gravado: newValue,
+            updated_at: new Date().toISOString()
+          })
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        setSyncUI("online", "Salvo no Supabase em tempo real ✓");
+      } catch (err) {
+        console.warn("Aviso ao gravar no Supabase:", err);
+        setSyncUI("offline", "Salvo no celular (erro ao enviar ao banco)");
+      }
+    }
+
+    function toggleTeleprompter() {
+      document.body.classList.toggle("teleprompter-on");
+    }
+
+    function copyCaption(idx, btn) {
+      const text = scriptsData[idx].legenda;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.textContent;
+        btn.textContent = "Copy do anúncio copiada ✓";
+        setTimeout(() => { btn.textContent = original; }, 1600);
+      });
+    }
+
+    function selectTab(tabId) {
+      activeTab = tabId;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateProgress() {
+      const total = scriptsData.length;
+      const doneCount = scriptsData.filter(s => recordedMap[s.id]).length;
+      const pct = Math.round((doneCount / total) * 100);
+      document.getElementById("progressText").textContent = `${doneCount} de ${total} gravados (${pct}%)`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function renderPills() {
+      const container = document.getElementById("navPills");
+      let html = `
+        <button class="pill ${activeTab === 'ALL' ? 'active' : ''}" onclick="selectTab('ALL')">
+          Visão Geral (${scriptsData.length})
+        </button>
+      `;
+
+      scriptsData.forEach(item => {
+        const isDone = !!recordedMap[item.id];
+        const isActive = activeTab === item.id;
+        html += `
+          <button class="pill ${isActive ? 'active' : ''} ${isDone ? 'done-pill' : ''}" onclick="selectTab('${item.id}')">
+            ${isDone ? '✓ ' : ''}${item.id}
+          </button>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function renderContent() {
+      const main = document.getElementById("mainContainer");
+
+      if (activeTab === "ALL") {
+        let itemsHtml = scriptsData.map(item => {
+          const isDone = !!recordedMap[item.id];
+          return `
+            <div class="check-item ${isDone ? 'is-done' : ''}">
+              <div class="checkbox-touch" onclick="toggleRecorded('${item.id}')" title="Marcar como gravado">
+                ${isDone ? '✓' : ''}
+              </div>
+              <div class="check-info" onclick="selectTab('${item.id}')">
+                <div class="check-meta">
+                  <span class="post-tag">${item.id}</span>
+                  <span class="duration-tag">• ${item.formato}</span>
+                </div>
+                <div class="check-title">${item.tema}</div>
+              </div>
+              <div class="check-actions">
+                <button class="open-script-btn" onclick="selectTab('${item.id}')">
+                  Roteiro →
+                </button>
+                <a class="drive-link-btn" href="${GOOGLE_DRIVE_FOLDER_URL}" target="_blank" rel="noopener noreferrer" title="Enviar gravação para a pasta no Google Drive">
+                  ↑ Subir gravação
+                </a>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        main.innerHTML = `
+          <div class="strategy-card">
+            <span class="strategy-badge">Por que gravar estes 2 novos criativos?</span>
+            <h2>Escala e oxigenação das campanhas de WhatsApp</h2>
+            <p>Analisamos o desempenho real dos anúncios anteriores da CadDesign e identificamos exatamente o padrão que trouxe leads qualificados e fechamentos (como o caso de protocolo de R$ 3.900):</p>
+            <div class="strategy-points">
+              <div class="strategy-point"><strong>1. Combate à fadiga de anúncio:</strong> No Meta Ads, repetir sempre os mesmos vídeos faz o custo por conversa subir com o tempo. Novos criativos renovam a entrega para dentistas que ainda não interagiram.</div>
+              <div class="strategy-point"><strong>2. Abertura direta nos 3 primeiros segundos:</strong> Os anúncios que mais converteram entraram direto em casos complexos (protocolo) e no uso de scanner intraoral, sem rodeios.</div>
+              <div class="strategy-point"><strong>3. Alinhamento total com o WhatsApp:</strong> Ambos os roteiros já conduzem o dentista diretamente para o botão de conversa, eliminando perdas no funil.</div>
+            </div>
+          </div>
+
+          <div class="checklist-intro">
+            <div>
+              <h3>Checklist de Gravação</h3>
+              <p>Toque no quadrado para marcar ou no título para abrir a fala</p>
+            </div>
+          </div>
+          <div class="checklist-list">${itemsHtml}</div>
+        `;
+        return;
+      }
+
+      const idx = scriptsData.findIndex(s => s.id === activeTab);
+      const item = scriptsData[idx];
+      const isDone = !!recordedMap[item.id];
+      const prevItem = idx > 0 ? scriptsData[idx - 1] : null;
+      const nextItem = idx < scriptsData.length - 1 ? scriptsData[idx + 1] : null;
+
+      const takesHtml = item.takes.map(t => `
+        <div class="take-block ${t.isCta ? 'cta-block' : ''}">
+          <div class="take-header">
+            <span class="take-badge">${t.label}</span>
+          </div>
+          <div class="take-speech">${t.text}</div>
+        </div>
+      `).join("");
+
+      main.innerHTML = `
+        <article class="script-card">
+          <div class="card-header">
+            <div>
+              <div class="card-badges">
+                <span class="badge-red">${item.id}</span>
+                <span class="badge-gray">${item.formato}</span>
+              </div>
+              <h2 class="card-title">${item.tema}</h2>
+            </div>
+            <div class="card-action-bar">
+              <button class="record-toggle-btn ${isDone ? 'recorded' : ''}" onclick="toggleRecorded('${item.id}')">
+                <span class="check-icon">✓</span>
+                <span>${isDone ? 'Gravado' : 'Marcar gravado'}</span>
+              </button>
+              <a class="upload-drive-card-btn" href="${GOOGLE_DRIVE_FOLDER_URL}" target="_blank" rel="noopener noreferrer">
+                <span>↑</span>
+                <span>Subir gravação</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="direction-box">
+            <div class="direction-title">Orientação de Captação</div>
+            <div class="direction-text">${item.orientacao}</div>
+          </div>
+
+          <div class="takes-section-title">Roteiro de Fala (Dividido por Takes)</div>
+          ${takesHtml}
+
+          <details class="caption-details">
+            <summary>
+              <span>Ver Texto Primário do Anúncio (Meta Ads)</span>
+              <span>▾</span>
+            </summary>
+            <div class="caption-body">
+              <div class="caption-text">${item.legenda}</div>
+              <button class="copy-caption-btn" onclick="copyCaption(${idx}, this)">Copiar Texto do Anúncio</button>
+            </div>
+          </details>
+
+          <div class="card-footer-nav">
+            <button class="nav-step-btn" ${!prevItem ? 'disabled' : ''} onclick="selectTab('${prevItem ? prevItem.id : 'ALL'}')">
+              ← ${prevItem ? prevItem.id : 'Anterior'}
+            </button>
+            <button class="nav-step-btn" onclick="selectTab('ALL')">
+              Visão Geral
+            </button>
+            <button class="nav-step-btn primary-step" ${!nextItem ? 'disabled' : ''} onclick="selectTab('${nextItem ? nextItem.id : 'ALL'}')">
+              ${nextItem ? nextItem.id : 'Fim'} →
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAll() {
+      updateProgress();
+      renderPills();
+      renderContent();
+    }
+
+    renderAll();
+    fetchFromCloud();
+  </script>
+</body>
+</html>
